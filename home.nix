@@ -14,34 +14,38 @@
       lsd
       unzip
       microfetch
-      vim
+      neovim
 
       discord
       ghostty
       spotify
       via
       protonup-qt
-      limo
       vlc
       vscode
       calibre
       transmission_4
       emacs
+      ladybird
+      goose-desktop
+      #netlogo
 
       go
       gopls
       nodejs
       gcc
       nixfmt
+      texliveFull
 
       # custom packages
       (callPackage ./nix/netlogo.nix {})
+      #(callPackage ./nix/vortex/package.nix {})
 
       # nur packges
       nur.repos.lonerOrz.helium
 
       # install home-manager under home-manager
-      #inputs.home-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.home-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
     file = {
