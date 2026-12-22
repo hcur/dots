@@ -33,7 +33,80 @@ Native compilation warnings are annoying:
 #+end_src
 
 
-* general
+* packages
+
+** setup
+
+#+begin_src emacs-lisp
+  (require 'package)
+  (add-to-list 'package-archives
+  	     '("melpa" . "https://melpa.org/packages/") t)
+#+end_src
+
+** themes
+
+*** nordic-night & nordic-midnight
+
+#+begin_src emacs-lisp
+  (use-package nordic-night-theme
+    :ensure t
+    )
+#+end_src
+
+*** nyx
+
+#+begin_src emacs-lisp
+  (use-package nyx-theme
+    :ensure t
+    )
+#+end_src
+
+*** sculpture
+
+#+begin_src emacs-lisp
+  (use-package sculpture-themes
+    :ensure t
+    )
+#+end_src
+
+*** set a theme
+
+This was a problem that was irking me, where some themes in org-mode
+would have weird highlighting going on in the space behind the
+indent marker for a bullet point. The function below (made with Claude)
+fixes that after each theme change:
+
+We should also set a nice default color scheme of the ones we've installed:
+
+#+begin_src emacs-lisp
+  (defun fix-org-indent-face (&rest _)
+    "Make org-indent and org-hide faces always match the current theme's background."
+    (let ((bg (face-attribute 'default :background)))
+      (dolist (face '(org-indent org-hide))
+        (when (facep face)
+  	(set-face-attribute face nil :background bg :foreground bg)))))
+
+  (add-hook 'enable-theme-functions #'fix-org-indent-face)
+
+  (with-eval-after-load 'org
+    (fix-org-indent-face))
+#+end_src
+
+#+begin_src emacs-lisp
+  (load-theme 'sculpture-themes-dark :no-confirm)
+#+end_src
+
+
+** evil
+
+#+begin_src emacs-lisp
+  (use-package evil
+    :ensure t
+    :init
+    (evil-mode))
+#+end_src
+
+* general:
 
 ** window settings
 
@@ -88,65 +161,6 @@ for I am a moral free agent. (Maybe I'll regret and revisit this decision at a l
   (setq mac-command-modifier 'meta)
   (setq mac-option-modifier 'super)
 #+end_src
-
-
-* packages
-
-** setup
-
-#+begin_src emacs-lisp
-  (require 'package)
-  (add-to-list 'package-archives
-  	     '("melpa" . "https://melpa.org/packages/") t)
-#+end_src
-
-** themes
-
-*** nordic-night & nordic-midnight
-
-#+begin_src emacs-lisp
-  (use-package nordic-night-theme
-    :ensure t
-    )
-#+end_src
-
-*** nyx
-
-#+begin_src emacs-lisp
-  (use-package nyx-theme
-    :ensure t
-    )
-#+end_src
-
-*** sculpture
-
-#+begin_src emacs-lisp
-  (use-package sculpture-themes
-    :ensure t
-    )
-#+end_src
-
-*** set a theme
-
-This was a problem that was irking me, where some themes in org-mode
-would have weird highlighting going on in the space behind the
-indent marker for a bullet point. The function below (made with Claude)
-fixes that after each theme change:
-
-#+begin_src emacs-lisp
-  (defun fix-org-indent-face (&rest _)
-    "Make org-indent and org-hide faces always match the current theme's background."
-    (interactive)
-    (let ((bg (face-attribute 'default :background)))
-      (set-face-attribute 'org-indent nil :background bg :foreground bg)
-      (set-face-attribute 'org-hide nil :background bg :foreground bg)))
-
-  (add-hook 'enable-theme-functions #'fix-org-indent-face)
-#+end_src
-
-We should also set a nice default color scheme:
-
-# TODO
 
 
 * org

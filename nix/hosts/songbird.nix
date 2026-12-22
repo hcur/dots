@@ -23,17 +23,12 @@
       efi.canTouchEfiVariables = true;
     };
 
-    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-x86_64-v3;
-
-    # trying to fix issues with rx 7800xt---claude suggested this for power
-    # management, not sure if it's helping or needed
-    kernelParams = [ "pcie_aspm=off" ];
-
     supportedFilesystems = [ "ntfs" ];
   };
 
   networking = {
     networkmanager.enable = true;
+    networkmanager.wifi.powersave = false;
   };
 
   users.users.hc = {
@@ -87,6 +82,10 @@
     udev.extraRules = ''
       KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", \
         MODE="0660", GROUP="input", TAG+="uaccess", TAG+="udev-acl"
+
+      KERNEL=="hidraw*", ATTRS{idVendor}=="2dc8", MODE="0666"
+      SUBSYSTEM=="usb", ATTRS{idVendor}=="2dc8", MODE="0666"
+      SUBSYSTEM=="input", ATTRS{idVendor}=="2dc8", MODE="0666"
     '';
   };
 

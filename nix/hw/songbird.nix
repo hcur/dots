@@ -9,14 +9,14 @@
     ];
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ ];
-  boot.kernelParams = [
-    "ppfeaturemask=0xfffd3fff"
-    "video=DP-1:3440x1440@180"
-    "video=HDMI-A-1:e"
-  ];
-  boot.extraModulePackages = [ ];
+  #boot.initrd.kernelModules = [ ];
+  #boot.kernelModules = [ ];
+  #boot.kernelParams = [
+  # "ppfeaturemask=0xfffd3fff"
+  # "video=DP-1:3440x1440@180"
+  # "video=HDMI-A-1:e"
+  #];
+  #boot.extraModulePackages = [ ];
 
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/4ab06537-1209-434e-8598-4f0c2184b8cf";

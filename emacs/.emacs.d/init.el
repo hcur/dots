@@ -9,6 +9,41 @@
 
 (setq native-comp-async-report-warnings-errors nil)
 
+(require 'package)
+(add-to-list 'package-archives
+	     '("melpa" . "https://melpa.org/packages/") t)
+
+(use-package nordic-night-theme
+  :ensure t
+  )
+
+(use-package nyx-theme
+  :ensure t
+  )
+
+(use-package sculpture-themes
+  :ensure t
+  )
+
+(defun fix-org-indent-face (&rest _)
+  "Make org-indent and org-hide faces always match the current theme's background."
+  (let ((bg (face-attribute 'default :background)))
+    (dolist (face '(org-indent org-hide))
+      (when (facep face)
+	(set-face-attribute face nil :background bg :foreground bg)))))
+
+(add-hook 'enable-theme-functions #'fix-org-indent-face)
+
+(with-eval-after-load 'org
+  (fix-org-indent-face))
+
+(load-theme 'sculpture-themes-dark :no-confirm)
+
+(use-package evil
+  :ensure t
+  :init
+  (evil-mode))
+
 (fringe-mode 0)
 
 (set-face-attribute 'default nil :font "FiraCode Nerd Font-12")
@@ -32,31 +67,19 @@
 (setq mac-command-modifier 'meta)
 (setq mac-option-modifier 'super)
 
-(require 'package)
-(add-to-list 'package-archives
-	     '("melpa" . "https://melpa.org/packages/") t)
-
-(use-package nordic-night-theme
-  :ensure t
-  )
-
-(use-package nyx-theme
-  :ensure t
-  )
-
-(use-package sculpture-themes
-  :ensure t
-  )
-
-(defun fix-org-indent-face (&rest _)
-  (interactive)
-  (let ((bg (face-attribute 'default :background)))
-    (set-face-attribute 'org-indent nil :background bg :foreground bg)
-    (set-face-attribute 'org-hide nil :background bg :foreground bg)))
-
-(add-hook 'enable-theme-functions #'fix-org-indent-face)
-
 (setq org-startup-indented t
       org-hide-leading-stars t)
 
 (setq gc-cons-threshold (* 2 1000 1000))
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(package-selected-packages '(evil nordic-night-theme nyx-theme sculpture-themes)))
+(custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ )
