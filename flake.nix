@@ -12,6 +12,12 @@
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     nur.url = "github:nix-community/NUR";
+
+    nixarr.url = "github:nix-media-server/nixarr";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -20,6 +26,8 @@
     home-manager,
     nix-cachyos-kernel,
     nur,
+    nixarr,
+    sops-nix,
     ...
   }@inputs:
     let
@@ -32,7 +40,6 @@
           nix-cachyos-kernel.overlays.default  
         ];
       };
-      secrets = builtins.fromJSON (builtins.readFile "${self}/secrets/secrets.json");
     in {
       packages.${system}.home-manager =
         home-manager.packages.${system}.home-manager;
@@ -58,19 +65,21 @@
 
         "nest" = nixpkgs.lib.nixosSystem {
           inherit system;
-          specialArgs = {
-            inherit inputs;
-            inherit secrets;
-          };
+          specialArgs = { inherit inputs; };
 
           modules = [
             { nixpkgs.pkgs = pkgs; }
+            nixarr.nixosModules.default
+            sops-nix.nixosModules.sops
+
             ./nix/hw/nest.nix
             ./nix/hosts/nest.nix
 
-            ./nix/modules/beszel.nix
-            ./nix/modules/sure/docker-compose.nix
+            ./nix/modules/beszel-agent.nix
+            ./nix/modules/beszel-hub.nix
+            ./nix/modules/sure/sure.nix
             ./nix/modules/passthru.nix
+            ./nix/modules/calibre-web.nix
           ];
         };
       };

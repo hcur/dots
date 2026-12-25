@@ -1,19 +1,26 @@
 { config, pkgs, secrets, ... }:
 
 {
-  environment.systemPackages = with pkgs; [
-    calibre
-  ];
-
   services.calibre-web = {
     enable = true;
+
     listen = {
       ip = "0.0.0.0";
-      port = 8083;
+      port = 8091;
     };
-    openFirewall = true;
+
+    dataDir = "/var/lib/calibre-web";
+
     options = {
+      calibreLibrary = "/data/calibre";
+
       enableBookUploading = true;
+      enableBookConversion = true;
+      enableKepubify = true;
     };
+  };
+
+  systemd.services.calibre-web = {
+    wantedBy = [ "multi-user.target" ];
   };
 }

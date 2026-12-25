@@ -73,6 +73,7 @@
       "--network-alias=redis"
       "--network=sure_sure_net"
     ];
+    pull = "always";
   };
   systemd.services."podman-sure-redis" = {
     serviceConfig = {
@@ -111,12 +112,11 @@
       "RAILS_ASSUME_SSL" = "false";
       "RAILS_FORCE_SSL" = "false";
       "REDIS_URL" = "redis://redis:6379/1";
-      "SECRET_KEY_BASE" = secrets.sure.secretkey;
-      "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY" = secrets.sure.active-record-encryption-primary-key;
-      "ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY" = secrets.sure.active-record-encryption-deterministic-key;
-      "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT" = secrets.sure.active-record-encryption-key-derivation-salt;
       "SELF_HOSTED" = "true";
     };
+    environmentFiles = [
+      config.sops.templates."sure.env".path
+    ];
     volumes = [
       "sure_app-storage:/rails/storage:rw"
     ];
@@ -134,6 +134,7 @@
       "--network-alias=web"
       "--network=sure_sure_net"
     ];
+    pull = "always";
   };
   systemd.services."podman-sure-web" = {
     serviceConfig = {
@@ -172,12 +173,11 @@
       "RAILS_ASSUME_SSL" = "false";
       "RAILS_FORCE_SSL" = "false";
       "REDIS_URL" = "redis://redis:6379/1";
-      "SECRET_KEY_BASE" = secrets.sure.secretkey;
-      "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY" = secrets.sure.active-record-encryption-primary-key;
-      "ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY" = secrets.sure.active-record-encryption-deterministic-key;
-      "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT" = secrets.sure.active-record-encryption-key-derivation-salt;
       "SELF_HOSTED" = "true";
     };
+    environmentFiles = [
+      config.sops.templates."sure.env".path
+    ];
     volumes = [
       "sure_app-storage:/rails/storage:rw"
     ];
@@ -193,6 +193,7 @@
       "--network-alias=worker"
       "--network=sure_sure_net"
     ];
+    pull = "always";
   };
   systemd.services."podman-sure-worker" = {
     serviceConfig = {

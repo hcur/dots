@@ -59,11 +59,19 @@
     vscode
     git
     gh
+    
+    # gui
+    thunar
+    calibre
 
     # homelabbity
-    git-crypt
     openssl
     compose2nix
+    age
+    sops
+  
+    # fs support
+    ntfs3g
   ];
 
   # homelab ===
@@ -74,16 +82,25 @@
     unqualified-search-registries = [ "docker.io" ];
   };
 
-  services.beszel.hub = {
-    enable = true;
-    host = "0.0.0.0";
-    port = 8090;
-  };
-
   services.openssh = {
     enable = true;
     settings = {
       PermitRootLogin = "no";
+    };
+  };
+
+  sops = {
+    defaultSopsFile = ../../secrets/secrets.yaml;
+    age.keyFile = "/var/lib/sops-nix/key.txt";
+
+    secrets = {
+      # beszel
+      beszel_hub-key = {};
+      # sure
+      sure_secretkey = {};
+      sure_active-record-encryption-primary-key = {};
+      sure_active-record-encryption-deterministic-key = {};
+      sure_active-record-encryption-key-derivation-salt = {};
     };
   };
 }
