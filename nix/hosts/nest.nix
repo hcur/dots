@@ -76,7 +76,7 @@
 
   # homelab ===
 
-  networking.firewall.allowedTCPPorts = [ 8090 ];
+  networking.firewall.allowedTCPPorts = [ 8090 8091 8092 ];
 
   virtualisation.containers.registries.settings = {
     unqualified-search-registries = [ "docker.io" ];
