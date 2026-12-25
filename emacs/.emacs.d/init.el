@@ -83,12 +83,13 @@
 	helm-buffers-fuzzy-matching t
 	helm-recentf-fuzzy-match t)
   
-  (global-set-key (kbd "M-x" 'helm-M-x))
-  (global-set-key (kbd "C-x b" 'helm-mini))
-  (global-set-key (kbd "C-x C-f" 'helm-find-files))
+  (global-set-key (kbd "M-x") 'helm-M-x)
+  (global-set-key (kbd "C-x b") 'helm-mini)
+  (global-set-key (kbd "C-x C-f") 'helm-find-files)
   )
 
 (use-package nix-mode
+  :ensure t
   :mode "\\.nix\\'")
 
 (setq org-startup-indented t
@@ -102,3 +103,17 @@
 	  (t csl))))
 
 (setq gc-cons-threshold (* 2 1000 1000))
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(package-selected-packages
+   '(all-the-icons evil helm mood-line nix-mode nordic-night-theme
+		   nyx-theme sculpture-themes)))
+(custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ )

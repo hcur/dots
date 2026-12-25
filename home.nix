@@ -14,7 +14,6 @@
       lsd
       unzip
       microfetch
-      neovim
 
       discord
       ghostty
@@ -22,13 +21,9 @@
       via
       protonup-qt
       vlc
-      vscode
       calibre
       transmission_4
-      emacs
       ladybird
-      goose-desktop
-      #netlogo
 
       go
       gopls
@@ -37,6 +32,13 @@
       nixfmt
       texliveFull
 
+      neovim
+      emacs
+      vscode
+      opencode
+      opencode-desktop
+      ollama
+      
       # custom packages
       (callPackage ./nix/netlogo.nix {})
       #(callPackage ./nix/vortex/package.nix {})
