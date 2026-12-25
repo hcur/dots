@@ -9,8 +9,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-
     nur.url = "github:nix-community/NUR";
 
     nixarr.url = "github:nix-media-server/nixarr";
@@ -24,7 +22,6 @@
     self,
     nixpkgs,
     home-manager,
-    nix-cachyos-kernel,
     nur,
     nixarr,
     sops-nix,
@@ -37,7 +34,6 @@
         config.allowUnfree = true;
         overlays = [
           nur.overlays.default
-          nix-cachyos-kernel.overlays.default  
         ];
       };
     in {
@@ -52,7 +48,7 @@
       };
 
       nixosConfigurations = {
-	      "songbird" = nixpkgs.lib.nixosSystem {
+	"songbird" = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = { inherit inputs; };
 
@@ -61,7 +57,7 @@
             ./nix/hw/songbird.nix
             ./nix/hosts/songbird.nix
           ];
-	      };
+	};
 
         "nest" = nixpkgs.lib.nixosSystem {
           inherit system;

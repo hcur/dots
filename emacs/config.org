@@ -2,8 +2,8 @@
 #+AUTHOR: Hayden Curfman
 #+PROPERTY: header-args :tangle .emacs.d/init.el
 
-My Emacs configuration for both macOS and NixOS. Managed with home-manager
-on Nix, and with GNU Stow on mac.
+My Emacs configuration for both macOS and NixOS.
+Managed with home-manager on Nix, and with GNU Stow on mac.
 
 * init
 
@@ -100,20 +100,26 @@ for I am a moral free agent. (Maybe I'll regret and revisit this decision at a l
   	     '("melpa" . "https://melpa.org/packages/") t)
 #+end_src
 
+
 ** themes
+
+*** modeline
+
+Giving mood-line a try:
+
+#+begin_src emacs-lisp
+  (use-package mood-line
+    :ensure t
+    :config
+    (mood-line-mode)
+    :custom
+    (mood-line-glyph-alist mood-line-glyphs-fira-code))
+#+end_src
 
 *** nordic-night & nordic-midnight
 
 #+begin_src emacs-lisp
   (use-package nordic-night-theme
-    :ensure t
-    )
-#+end_src
-
-*** nyx
-
-#+begin_src emacs-lisp
-  (use-package nyx-theme
     :ensure t
     )
 #+end_src
@@ -136,18 +142,73 @@ fixes that after each theme change:
 #+begin_src emacs-lisp
   (defun fix-org-indent-face (&rest _)
     "Make org-indent and org-hide faces always match the current theme's background."
-    (interactive)
     (let ((bg (face-attribute 'default :background)))
-      (set-face-attribute 'org-indent nil :background bg :foreground bg)
-      (set-face-attribute 'org-hide nil :background bg :foreground bg)))
+      (dolist (face '(org-indent org-hide))
+        (when (facep face)
+  	(set-face-attribute face nil :background bg :foreground bg)))))
 
   (add-hook 'enable-theme-functions #'fix-org-indent-face)
+
+  (with-eval-after-load 'org
+    (fix-org-indent-face))
 #+end_src
 
 We should also set a nice default color scheme:
 
-# TODO
+#+begin_src emacs-lisp
+(load-theme 'sculpture-themes-dark :no-confirm)
+#+end_src
 
+*** all-the-icons
+
+#+begin_src emacs-lisp
+  (use-package all-the-icons
+    :ensure t
+    :if (display-graphic-p))
+#+end_src
+
+
+** evil
+
+#+begin_src emacs-lisp
+  (use-package evil
+    :ensure t
+    :init
+    (evil-mode))
+#+end_src
+
+
+** helm
+
+#+begin_src emacs-lisp
+  (use-package helm
+    :ensure t
+    :config
+    (helm-mode 1)
+
+    (setq helm-M-x-fuzzy-match t
+  	helm-buffers-fuzzy-matching t
+  	helm-recentf-fuzzy-match t)
+    
+    (global-set-key (kbd "M-x" 'helm-M-x))
+    (global-set-key (kbd "C-x b" 'helm-mini))
+    (global-set-key (kbd "C-x C-f" 'helm-find-files))
+    )
+#+end_src
+
+
+** language support
+
+*** Nix:
+
+#+begin_src emacs-lisp
+  (use-package nix-mode
+    :mode "\\.nix\\'")
+#+end_src
+
+#+BEGIN_COMMENT
+TODO: look into setting up nix-community/nix-emacs package in my config? The Helm viewer for Nix options seemed pretty awesome.
+#+END_COMMENT
 
 * org
 
@@ -157,6 +218,23 @@ which looks quite nice:
 #+begin_src emacs-lisp
   (setq org-startup-indented t
         org-hide-leading-stars t)
+#+end_src
+
+Lines should wrap rather than go on ad finitum:
+
+#+begin_src
+  (add-hook 'org-mode-hook #'visual-line-mode)
+#+end_src
+
+** org-cite
+
+This got my citations working in org after flailing about with a bibliography for a while:
+
+#+begin_src emacs-lisp
+  (with-eval-after-load 'oc
+    (setq org-cite-export-processors
+  	'((latex biblatex)
+  	  (t csl))))
 #+end_src
 
 
