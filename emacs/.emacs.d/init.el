@@ -74,19 +74,10 @@
   :init
   (evil-mode))
 
-(use-package helm
+(use-package selectrum
   :ensure t
   :config
-  (helm-mode 1)
-
-  (setq helm-M-x-fuzzy-match t
-	helm-buffers-fuzzy-matching t
-	helm-recentf-fuzzy-match t)
-  
-  (global-set-key (kbd "M-x") 'helm-M-x)
-  (global-set-key (kbd "C-x b") 'helm-mini)
-  (global-set-key (kbd "C-x C-f") 'helm-find-files)
-  )
+  (selectrum-mode +1))
 
 (use-package nix-mode
   :ensure t
@@ -108,9 +99,12 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
+ '(custom-safe-themes
+   '("7c7026a406042e060bce2b56c77d715c3a4e608c31579d336cb825b09e60e827"
+     default))
  '(package-selected-packages
    '(all-the-icons evil helm mood-line nix-mode nordic-night-theme
-		   nyx-theme sculpture-themes)))
+		   nyx-theme sculpture-themes selectrum)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.

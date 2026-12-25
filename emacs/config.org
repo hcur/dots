@@ -178,24 +178,16 @@ We should also set a nice default color scheme:
 #+end_src
 
 
-** helm
+** minibuffer completion
+
+Tried Helm, didn't click.
 
 #+begin_src emacs-lisp
-  (use-package helm
+  (use-package selectrum
     :ensure t
     :config
-    (helm-mode 1)
-
-    (setq helm-M-x-fuzzy-match t
-  	helm-buffers-fuzzy-matching t
-  	helm-recentf-fuzzy-match t)
-    
-    (global-set-key (kbd "M-x") 'helm-M-x)
-    (global-set-key (kbd "C-x b") 'helm-mini)
-    (global-set-key (kbd "C-x C-f") 'helm-find-files)
-    )
+    (selectrum-mode +1))
 #+end_src
-
 
 ** language support
 
